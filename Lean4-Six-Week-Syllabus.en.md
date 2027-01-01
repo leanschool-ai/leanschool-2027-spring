@@ -26,9 +26,9 @@ From logical foundations to software verification, from the opening session to D
 ### Reading Plan and Preparation
 
 - Week 4 covers Chapter 7, emphasizing state and exceptions. Three sessions draw on Chapter 12, moving from propositions and types to subtypes, quotient types, and axioms. Chapters 8, 11, 13, and 14 are optional project references.
-- Before the course, the instructor provides a starter repository with pinned Lean and dependency versions. Install Lean 4 and the VS Code extension, then run `lake build`. The opening session includes setup troubleshooting.
-- For Weeks 4 and 5, the instructor provides the miniature imperative language, execution relation, Hoare rules, and the textbook’s `vcg` implementation. Students write specifications, develop invariants, and complete proofs. Building a verifier from scratch is outside the course scope.
-- A digital wallet connects the exercises on specifications, constrained APIs, and state transitions. Students may adapt weekly work to a different final project.
+- Read the [course file index](./Course.md) and prepare Lean 4 and VS Code. Weeks 1–5 use standalone files. Pin the toolchain and dependencies in your final project.
+- Week 4 models transfers and reachability. Week 5 uses a [small Hoare framework](./Library/Hoare.lean) and loopVC to produce three proof obligations. Read the textbook’s vcg example separately.
+- The wallet connects withdrawals, deposits, ledger totals, transfers, and batch credits. Introduce Lake in Week 1, set up project repositories in Week 2, try CI in Week 3, review in Weeks 4–5, and reproduce builds in Week 6.
 
 ## Week 1 | Opening and Formal Specifications
 
@@ -73,7 +73,7 @@ structure Account where
 
 **Guided lab** — The instructor supplies insertion sort and a framework for auxiliary lemmas. Groups prove that insertion preserves sortedness or satisfies the required permutation relation, then explain how the two results establish correctness.
 
-**Assignment** — For the core exercise, choose list reversal, a stack, or binary tree mirroring. Complete one auxiliary lemma and one main theorem. For the advanced exercise, prove both sortedness and permutation for insertion sort. Both tracks must include a faulty implementation that satisfies a weak specification and a stronger specification that rules it out.
+**Assignment** — Complete Week03.lean. Prove two mirror properties by structural induction. Induct on Total derivations to verify ledger sums, then prove uniqueness. Submit a counterexample and a stronger specification. Insertion sort is an optional challenge.
 
 **Project milestone 1** — Submit a one-page proposal, the program interface, and at least two Lean theorem statements. Identify the input domain, key assumptions, and properties outside the current scope.
 
@@ -87,7 +87,7 @@ structure Account where
 
 **Guided lab** — In a two-account wallet, debit the sender and deliberately fail the credit step. Check whether the debit persists. Design a return type that makes failure atomicity expressible. If the interface returns only an error code, explain what additional state semantics are needed to discuss rollback.
 
-**Assignment** — Submit `Week04.lean`. For transfers between distinct accounts, prove conservation of the total balance on success and unchanged observable balances on failure. Include insufficient funds and same-account examples. State the rule for same-account transfers. Optionally prove conservation across any sequence of valid operations.
+**Assignment** — Complete Week04.lean. Implement and verify a StateM deposit. Prove successful transfers update balances in the right direction, preserve total funds, and leave state unchanged on failure. Check all three error paths, give a reversed transfer counterexample, and discuss model limits. Multi-step conservation is optional.
 
 **Project milestone 2** — Submit a working core implementation, a state or data model, and the first completed theorem. Purely functional projects can use representation invariants in place of state transitions.
 
@@ -114,7 +114,7 @@ while n ≠ 0 do
 | Exit | Since n = 0, we have m = n₀ + m₀. |
 | Termination (advanced) | The natural number n strictly decreases on each iteration and the loop body terminates. |
 
-**Assignment** — Complete the Lean proof for the addition loop. Change the increment to 2, then propose and prove a new specification. Submit a goal that automation could not solve directly and explain which lemma or invariant was missing. Termination is an optional challenge.
+**Assignment** — Complete Week05.lean. Verify swap with assignment and sequencing rules. Define a batch invariant for two units per credit. Prove initialization, preservation, and exit using loopVC. Describe a failed goal, its repair, and termination. Optionally prove termination or verify summation.
 
 **Project milestone 3** — Complete the main proof and exchange repositories for a peer build and review. Check that the assumptions can hold, that the specification covers failure paths, and that the proof contains no placeholders. Prepare or record a bug injection demo.
 
@@ -261,8 +261,10 @@ During peer review, first check whether the specification is strong enough and w
 | Component | Weight | Criteria |
 |---|---:|---|
 | Assignments, Weeks 1–5 | 30% | 6% per week for specifications, proofs, and boundary cases |
-| Labs and case studies | 20% | Guided labs 10%, case analysis 5%, project peer review 5% |
+| Labs and case studies | 20% | Five guided labs at 2% each, case analysis 5%, project peer review 5% |
 | Final project | 40% | Specification quality 10%, core proofs 15%, reproducibility 5%, scope and error analysis 10% |
 | Demo Day | 10% | Clarity, bug injection, and responses to questions |
 
 **Final check** — Ask another team to locate the main theorem and reproduce the build using only the README, then restate the guarantee in their own words. If their interpretation differs from the team’s intent, check whether the requirements, theorem, and documentation agree.
+
+Each lab awards one point for the deliverable and one for the explanation. Week 5 peer review is a draft. Only the final Week 6 review is graded.

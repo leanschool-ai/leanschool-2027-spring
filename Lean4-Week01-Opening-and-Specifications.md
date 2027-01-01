@@ -1,5 +1,9 @@
 # 第一周｜从一次提款到第一个 Lean 4 证明
 
+[课堂代码](./Examples/Week01.lean) · [作业模板](./Assignments/Week01.lean) · [讲师参考解](./Solutions/Week01.lean)
+
+**带练提交（总评 2%）**　提款判定表与超额反例。课堂产出 1 分，解释理由或修正过程 1 分。独立于课后作业评分。
+
 [六周课程大纲](./Lean4-Six-Week-Syllabus.md) · [主教材《The Hitchhiker’s Guide to Logical Verification》2026 LMU 版](./hitchhikers_guide_2026_lmu_desktop.pdf)
 
 > 账户余额为 2。取走 2 和取走 5，程序都返回 0。仅凭这个返回值，调用方应该发放现金吗？
@@ -423,6 +427,10 @@ theorem enoughSucceeds (b a : Nat) (ha : a ≤ b) :
 4. 把 `≤` 改成 `<`，前两条性质仍成立，等额提款的具体例子和 `enoughSucceeds` 失败。让学员解释：“只要成功就正确”与“应该成功时必须成功”分别排除哪类错误？
 
 </details>
+
+### 概念自测（不计分）
+
+比较 `#check Nat`、`#check 2`、`#check (2 = 3)`、`#check (∀ n : Nat, n = n)`。依次得到 Type、Nat、Prop、Prop。后两个结果能否说明真假？说明判断一个命题与证明一个命题需要哪些不同的证据。
 
 ### 下周衔接
 

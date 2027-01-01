@@ -1,5 +1,9 @@
 # 第二周｜交互式证明与类型约束：谁来保证账户余额不超限？
 
+[课堂代码](./Examples/Week02.lean) · [作业模板](./Assignments/Week02.lean) · [讲师参考解](./Solutions/Week02.lean)
+
+**带练提交（总评 2%）**　存款接口的错误注入记录。课堂产出 1 分，解释理由或修正过程 1 分。独立于课后作业评分。
+
 [六周课程大纲](./Lean4-Six-Week-Syllabus.md) · [第一周讲义](./Lean4-Week01-Opening-and-Specifications.md) · [主教材《The Hitchhiker’s Guide to Logical Verification》](./hitchhikers_guide_2026_lmu_desktop.pdf)
 
 > 账户余额为 8，上限为 10。收到一笔 3 的存款，程序把余额改为 11，同时把上限改为 11。新账户仍满足“余额不超过上限”。这次更新正确吗？
@@ -425,6 +429,10 @@ theorem stepBound (x y : Counter) (ok : step x = some y) :
 ```
 
 **进阶题**：证明只要 `x.value < x.cap`，就存在 y 使 `step x = some y`。再证明已满时必须拒绝。指出这两条一般命题如何加强只关注成功结果的规格。
+
+### 选做｜直接操作子类型
+
+定义 `BoundedNat (limit : Nat) := {n : Nat // n ≤ limit}`，实现 `mkBounded (limit n : Nat) : Option (BoundedNat limit)`。证明成功时结果的 .val 等于 n。提示：参照 checkBalance，用分支证据构造子类型，再从 some 的单射性取出等式。把成功分支改为总返回 0，观察何处失效。
 
 ### 提交与项目进度
 
